@@ -1,0 +1,14 @@
+{
+  "name": "agent-pipeline-dashboard",
+  "version": "0.1.0",
+  "description": "A read-only, single-screen observability dashboard for a multi-agent AI pipeline.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python tools/serve.py",
+    "test": "node tests/select.test.mjs && node tests/state.test.mjs && node tests/util.test.mjs && node tests/snapshot.test.mjs",
+    "check": "node tools/check-snapshot.mjs",
+    "sample": "node tools/make-sample.mjs"
+  }
+}

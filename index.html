@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Pipeline Dashboard · Job Finder</title>
+  <meta name="description" content="A read-only, single-screen observability dashboard for a multi-agent job-application pipeline.">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div id="fatal" role="alert" hidden></div>
+
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>Agent Pipeline Dashboard <span>· Job Finder</span></h1>
+      <span id="sample-badge" class="badge-sample" hidden>Sample data</span>
+    </div>
+    <div class="topbar-right">
+      <span id="asof" class="asof"></span>
+      <button id="art-toggle" class="btn-clear" type="button" hidden></button>
+      <div id="range" class="seg" role="group" aria-label="Time range"></div>
+    </div>
+  </header>
+
+  <nav id="filterbar" aria-label="Filters"></nav>
+
+  <main id="stage">
+    <section id="canvas" aria-label="Pipeline flows">
+      <svg id="wires" aria-hidden="true"></svg>
+      <div id="cards"></div>
+    </section>
+    <section id="console" aria-label="Console"></section>
+  </main>
+
+  <section id="joblist" aria-label="Jobs"></section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

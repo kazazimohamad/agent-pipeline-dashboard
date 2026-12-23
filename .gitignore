@@ -1,0 +1,20 @@
+# Local tooling
+.claude/
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+node_modules/
+
+# Secrets and local overrides: never commit these
+.env
+.env.*
+*.local
+
+# Live snapshots written by a bridge next to the sample
+data/*.tmp
+data/snapshot.live.json
+
+# OS files
+.DS_Store
+Thumbs.db
