@@ -1,14 +1,51 @@
-# Agent Pipeline Dashboard
+<div align="center">
 
-A read-only, single-screen observability dashboard for a multi-agent AI pipeline: every input channel, every agent, the flows between them, and the full history of whatever you click.
+<img src="docs/media/title.svg" alt="Agent Pipeline Dashboard: every channel, every agent, every hand-off, on one screen" width="100%">
+
+### 🛰️ Mission control for a multi-agent AI pipeline
+
+**Click any job and watch its exact path light up** ⚡ from inbox to interview.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square)](LICENSE)
+![Dependencies: none](https://img.shields.io/badge/dependencies-none-2ee59d?style=flat-square)
+![Build step: none](https://img.shields.io/badge/build_step-none-a78bfa?style=flat-square)
+![Vanilla JS](https://img.shields.io/badge/vanilla-JS_·_SVG_·_CSS-6f8bff?style=flat-square)
+![Sample data included](https://img.shields.io/badge/sample_data-included-ff9d2e?style=flat-square)
+
+[🎬 Demo](#demo) · [🚀 Quickstart](#quickstart) · [🕹️ Try it](#try-it) · [🧠 How it works](#how-it-works) · [📚 Docs](#how-it-works)
+
+</div>
+
+<a name="demo"></a>
+
+## 🎬 See it move
+
+https://github.com/user-attachments/assets/88ab54f4-0748-4e15-92fd-764001d008c4
+
+<details>
+<summary>📸 Prefer a still? Open the screenshot</summary>
 
 ![The dashboard showing sample data: input channels on the left, agents and the knowledge hub in the middle, the console on the right](docs/media/dashboard.jpg)
 
-![Demo: selecting two jobs lights each one's path through the pipeline, then selecting the Worker agent shows its history](docs/media/demo.gif)
+</details>
+
+## 🤖 What is this?
+
+A read-only, single-screen observability dashboard for a multi-agent AI pipeline: every input channel, every agent, the flows between them, and the full history of whatever you click.
 
 The pipeline it shows is **Job Finder**, a set of AI agents that collect job postings, score them, build application documents, fill application forms without submitting them, and support interview preparation. The dashboard ships with invented sample data, so it runs on its own; an orange SAMPLE DATA badge stays on screen until real data replaces it.
 
-## Quickstart
+| | |
+|---|---|
+| 🧭 **One screen** | Channels, agents, knowledge hub, console and job list together, no tabs to hunt through |
+| ⚡ **Follow one job** | Click a row and its path through the agents lights up, with its timeline beside it |
+| 🔍 **Ask any node** | Click an agent or channel for its runs, logs, costs and alerts |
+| 🪶 **Nothing to install** | Plain HTML, CSS and JavaScript; no framework, no bundler, no packages |
+| 🔒 **Read-only and local** | Never writes to the pipeline; serves on `127.0.0.1`; loads nothing from the internet |
+
+<a name="quickstart"></a>
+
+## 🚀 Quickstart
 
 ```
 git clone https://github.com/kazazimohamad/agent-pipeline-dashboard.git
@@ -20,7 +57,17 @@ Open <http://127.0.0.1:8787/>. On Windows, double-clicking `serve.bat` does the 
 
 Needs Python 3 and a current browser. Nothing is installed, and the page makes no requests to the internet.
 
-## What is on the screen
+<a name="try-it"></a>
+
+## 🕹️ Try it: five things in sixty seconds
+
+- [ ] 👆 Click a row in **Jobs**. Its path lights up; everything else dims.
+- [ ] ⎋ Press **Esc** to release it.
+- [ ] 🤖 Click the **Worker** agent to see its builds, retries and token cost.
+- [ ] 🚦 Press **Problems only** in the filter bar to see what is stuck.
+- [ ] 🔗 Copy the page address into a new tab. The same view comes back.
+
+## 🖥️ What is on the screen
 
 | Part | What it does |
 |---|---|
@@ -34,7 +81,9 @@ Needs Python 3 and a current browser. Nothing is installed, and the page makes n
 
 Filters and selection are kept in the page address, so a reload or a copied link restores the view.
 
-## How it works
+<a name="how-it-works"></a>
+
+## 🧠 How it works
 
 The page reads one JSON object, the snapshot, which holds facts only: jobs, events, runs and the pipeline's structure. Paths, flags, counts and charts are all derived in the browser.
 
@@ -45,11 +94,11 @@ flowchart LR
   S --> D["Dashboard<br/>derives and draws"]
 ```
 
-- Architecture, module map and design decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- Setup, live-data modes, artwork and troubleshooting: [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
-- The snapshot format and rules for producing one: [docs/DATA_CONTRACT.md](docs/DATA_CONTRACT.md)
+- 🏗️ Architecture, module map and design decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- ⚙️ Setup, live-data modes, artwork and troubleshooting: [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
+- 📜 The snapshot format and rules for producing one: [docs/DATA_CONTRACT.md](docs/DATA_CONTRACT.md)
 
-## Going live
+## 🔌 Going live
 
 Change `js/config.js` only. The simplest setup is a bridge script that rewrites `data/snapshot.json` every few seconds, with `POLL_SECONDS = 15`. Check any snapshot before pointing the page at it:
 
@@ -59,14 +108,17 @@ node tools/check-snapshot.mjs [file-or-url]
 
 The layout is written for the Job Finder pipeline's fixed node and channel ids. New email source modules appear without code changes; a differently shaped pipeline needs changes in `js/graph.js`.
 
-## Tech stack
+## 🧰 Tech stack
 
 - Plain HTML, CSS and JavaScript (ES modules). No framework, no bundler, no runtime dependencies.
 - Hand-written SVG for the wires, charts and icons.
 - Python standard library for the local server.
 - Node's built-in test runner for the tests.
 
-## Project structure
+## 🗂️ Project structure
+
+<details>
+<summary>Open the file map</summary>
 
 ```
 index.html              page frame
@@ -93,30 +145,38 @@ tests/                  Node tests
 docs/                   architecture, configuration, data contract, media
 ```
 
-## Development
+</details>
+
+## 🛠️ Development
 
 ```
 npm test                        run the tests (Node.js; no packages to install)
 node tools/make-sample.mjs      regenerate the sample data
 ```
 
-## Accessibility and motion
+## ♿ Accessibility and motion
 
 Cards, filters and job rows are keyboard-operable, and keyboard focus is kept across redraws. All animation, including the first-load entrance and the moving dots on the wires, is switched off when the system asks for reduced motion.
 
-## Security notes
+## 🔒 Security notes
 
 - The dashboard is read-only and has no login. The server binds to `127.0.0.1` by default; see [docs/CONFIGURATION.md](docs/CONFIGURATION.md) before exposing it on another address.
 - Text from the snapshot is always inserted as text, never as markup.
 
-## Contributing
+## 🤝 Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Ideas, bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## License
+## 📄 License
 
 Released under the [MIT License](LICENSE).
 
-## Acknowledgements
+## 🙏 Acknowledgements
 
 All companies, jobs and log lines in the sample data are invented. Product and service names that appear as channel labels (for example Gmail, Telegram, LinkedIn, Indeed, XING, StepStone) belong to their owners; this project is not affiliated with or endorsed by them.
+
+<div align="center">
+
+**If this is useful to you, a ⭐ helps other people find it.**
+
+</div>
