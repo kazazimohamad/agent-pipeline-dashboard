@@ -13,7 +13,7 @@ The pipeline it shows is **Job Finder**, a set of AI agents that collect job pos
 ## Quickstart
 
 ```
-git clone <your-repository-url>
+git clone https://github.com/kazazimohamad/agent-pipeline-dashboard.git
 cd agent-pipeline-dashboard
 python tools/serve.py
 ```
