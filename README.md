@@ -4,9 +4,7 @@ A read-only, single-screen observability dashboard for a multi-agent AI pipeline
 
 ![The dashboard showing sample data: input channels on the left, agents and the knowledge hub in the middle, the console on the right](docs/media/dashboard.jpg)
 
-<!-- Demo slot: record a short screen capture, save it as docs/media/demo.gif, and uncomment.
-![Selecting a job lights its path through the pipeline](docs/media/demo.gif)
--->
+![Demo: selecting two jobs lights each one's path through the pipeline, then selecting the Worker agent shows its history](docs/media/demo.gif)
 
 The pipeline it shows is **Job Finder**, a set of AI agents that collect job postings, score them, build application documents, fill application forms without submitting them, and support interview preparation. The dashboard ships with invented sample data, so it runs on its own; an orange SAMPLE DATA badge stays on screen until real data replaces it.
 
